@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(rgb(211, 211, 212), rgb(132, 132, 132), rgb(103, 103, 103));
+    min-height: 100vh;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+
+}
+
+#container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 50px;
+}
+
+#text {
+    margin-bottom: 50px;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-shadow: 10px 5px 10px rgb(0, 0, 0);
+
+}
+
+#container #screen .display {
+    width: 550px;
+    height: 40px;
+    border-radius: 20px;
+    background: rgb(229, 227, 227);
+    border: none;
+    padding: 20px 25px;
+    font-size: medium;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#container #screen .display::placeholder {
+    font-size: medium;
+    letter-spacing: 2px;
+
+}
+#container #screen #totle{
+    margin-bottom: 10px;
+    font-size: medium;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+#container #screen .btn {
+    margin-left: px;
+    height: 40px;
+    width: 80px;
+    border: none;
+    border-radius: 20px;
+    background-color: rgb(198, 196, 196);
+    font-size: medium;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    margin-left: -30px;
+
+}
+
+#container #screen .btn:hover {
+    color: white;
+    background-color: rgb(0, 34, 225);
+    border: 1px solid rgb(0, 40, 198);
+    box-shadow:
+        0 0 2px rgb(15, 0, 180),
+        0 0 5px rgb(0, 25, 215),
+        0 0 8px rgb(0, 12, 177);
+    font-size: small;
+    transition: all 0.2s ease;
+
+}
+
+#container .list .ul_list {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    list-style: none;
+
+}
+
+#container .list .ul_list li {
+    height: 100px;
+    padding: 10px 10px;
+    border: 1px solid rgb(180, 180, 180);
+    background-color: rgb(193, 195, 196);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 20px;
+
+}
+
+#container .list .ul_list li:hover {
+    box-shadow: 2px 4px 10px black;
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+#container .list .ul_list .checked{
+    text-decoration: line-through;
+    color: rgb(73, 73, 73);
+    background-color: rgb(146, 146, 146);
+    border: none;
+}
+#container .list .ul_list li span {
+    margin-left: 30px;
+    margin-right: 5px;
+}
+
+#container .list .ul_list li span i {
+    font-size: 20px;
+    background-color: rgb(184, 181, 181);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding-top: 10px;
+
+}
+
+#container .list .ul_list li span i:hover {
+    color: rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
+
+    font-size: 23px;
+    transition: all 0.2s ease;
+    
+}
+.notes{
+    height:25px ;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 1px 3px 5px rgb(0, 0, 0);
+    padding: 10px 10px;
+    font-size: medium;
+    
+}
+.text_notes{
+    font-size: 15px;
+}
+i{
+    text-align: center;
+}
