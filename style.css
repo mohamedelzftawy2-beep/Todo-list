@@ -7,11 +7,8 @@
 body {
     background: linear-gradient(rgb(211, 211, 212), rgb(132, 132, 132), rgb(103, 103, 103));
     min-height: 100vh;
-
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
-
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #111827;
 }
 
 #container {
@@ -21,55 +18,64 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 50px;
+    gap: clamp(24px, 5vw, 50px);
+    padding: 24px 16px 40px;
 }
 
 #text {
-    margin-bottom: 50px;
-    font-size: 30px;
+    margin-bottom: 10px;
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
     font-weight: 900;
-    letter-spacing: 5px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    letter-spacing: 3px;
+    text-align: center;
     text-shadow: 10px 5px 10px rgb(0, 0, 0);
+}
 
+#container #screen {
+    width: min(100%, 600px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 #container #screen .display {
-    width: 550px;
-    height: 40px;
+    width: min(100%, 550px);
+    height: 52px;
     border-radius: 20px;
     background: rgb(229, 227, 227);
     border: none;
-    padding: 20px 25px;
-    font-size: medium;
+    padding: 16px 20px;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 1px;
+    outline: none;
 }
 
 #container #screen .display::placeholder {
-    font-size: medium;
+    font-size: 0.95rem;
     letter-spacing: 2px;
-
 }
-#container #screen #totle{
-    margin-bottom: 10px;
-    font-size: medium;
+
+#container #screen #totle {
+    margin-bottom: 6px;
+    font-size: 1rem;
     font-weight: 600;
     margin-left: 10px;
+    width: 100%;
 }
 
 #container #screen .btn {
-    margin-left: px;
-    height: 40px;
-    width: 80px;
+    height: 48px;
+    width: min(100%, 180px);
     border: none;
     border-radius: 20px;
     background-color: rgb(198, 196, 196);
-    font-size: medium;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 600;
     letter-spacing: 1.5px;
-    margin-left: -30px;
-
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 #container #screen .btn:hover {
@@ -80,9 +86,7 @@ body {
         0 0 2px rgb(15, 0, 180),
         0 0 5px rgb(0, 25, 215),
         0 0 8px rgb(0, 12, 177);
-    font-size: small;
     transition: all 0.2s ease;
-
 }
 
 #container .list .ul_list {
@@ -90,37 +94,43 @@ body {
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    gap: 50px;
+    gap: 20px;
     list-style: none;
-
+    width: min(100%, 600px);
 }
 
 #container .list .ul_list li {
-    height: 100px;
-    padding: 10px 10px;
+    width: min(100%, 600px);
+    padding: 14px 16px;
     border: 1px solid rgb(180, 180, 180);
     background-color: rgb(193, 195, 196);
-    font-size: 18px;
+    font-size: 1.05rem;
     font-weight: 600;
     letter-spacing: 0.5px;
     border-radius: 20px;
-
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
 }
 
 #container .list .ul_list li:hover {
     box-shadow: 2px 4px 10px black;
-    transform: scale(1.1);
+    transform: scale(1.02);
     transition: 0.3s;
 }
-#container .list .ul_list .checked{
+
+#container .list .ul_list .checked {
     text-decoration: line-through;
     color: rgb(73, 73, 73);
     background-color: rgb(146, 146, 146);
     border: none;
 }
+
 #container .list .ul_list li span {
-    margin-left: 30px;
-    margin-right: 5px;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 #container .list .ul_list li span i {
@@ -130,29 +140,90 @@ body {
     height: 40px;
     border-radius: 50%;
     padding-top: 10px;
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #container .list .ul_list li span i:hover {
     color: rgb(255, 255, 255);
     background-color: rgb(0, 0, 0);
-
     font-size: 23px;
     transition: all 0.2s ease;
-    
 }
-.notes{
-    height:25px ;
+
+.notes {
+    width: 100%;
+    max-width: 220px;
+    height: 32px;
     border: none;
     border-radius: 10px;
     box-shadow: 1px 3px 5px rgb(0, 0, 0);
-    padding: 10px 10px;
-    font-size: medium;
-    
+    padding: 8px 10px;
+    font-size: 0.95rem;
 }
-.text_notes{
-    font-size: 15px;
+
+.text_notes {
+    font-size: 0.9rem;
+    width: 100%;
 }
-i{
+
+i {
     text-align: center;
+}
+
+@media (min-width: 601px) {
+    #container #screen {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #container #screen .display {
+        flex: 1;
+        max-width: 470px;
+    }
+
+    #container #screen .btn {
+        width: 90px;
+        margin-left: -12px;
+    }
+}
+
+@media (max-width: 600px) {
+    #container {
+        padding: 20px 12px 30px;
+    }
+
+    #text {
+        margin-bottom: 0;
+        letter-spacing: 2px;
+    }
+
+    #container #screen,
+    #container .list .ul_list {
+        width: 100%;
+    }
+
+    #container #screen .display,
+    #container #screen .btn {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+    }
+
+    #container .list .ul_list li {
+        width: 100%;
+        padding: 12px 10px;
+        border-radius: 16px;
+    }
+
+    #container .list .ul_list li > span:first-of-type {
+        width: 100%;
+        margin-bottom: 6px;
+    }
+
+    .notes {
+        max-width: 100%;
+    }
 }
